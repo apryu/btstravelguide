@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTS World Tour - ARIRANG | 巡演城市旅行指南</title>
+<style>
+:root{--purple:#c9b1db;--purple-deep:#a07cc5;--purple-dark:#6b4d8b;--pink:#f0d5e0;--gold:#d4af6e;--blue:#d5e0f0;--bg-start:#f7f2fc;--bg-mid:#eee4f8;--bg-end:#f2e5f0;--text:#3d3050;--text-light:#7a6d8e;--text-lighter:#a898b8;--white:#fff;--glass:rgba(255,255,255,0.55);--shadow-card:0 4px 24px rgba(107,77,139,0.12);--shadow-hover:0 12px 40px rgba(107,77,139,0.22),0 0 60px rgba(201,177,219,0.18);--shadow-modal:0 24px 80px rgba(50,30,70,0.25);--radius:18px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--text);background:linear-gradient(170deg,var(--bg-start) 0%,var(--bg-mid) 35%,var(--bg-end) 70%,#f5edf7 100%);background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at 20% 20%,rgba(201,177,219,0.25) 0%,transparent 60%),radial-gradient(ellipse at 80% 60%,rgba(240,213,224,0.3) 0%,transparent 50%),radial-gradient(ellipse at 50% 90%,rgba(213,224,240,0.2) 0%,transparent 50%);pointer-events:none;z-index:0}
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.lang-bar{position:relative;z-index:10;max-width:1200px;margin:0 auto;display:flex;justify-content:flex-end;padding:12px 24px;gap:6px}
+.lang-btn{padding:6px 16px;border-radius:20px;border:1.5px solid var(--purple);background:rgba(255,255,255,0.45);color:var(--text);font-size:0.82rem;cursor:pointer;transition:all 0.25s;backdrop-filter:blur(8px);letter-spacing:0.02em}
+.lang-btn:hover{background:rgba(201,177,219,0.4);border-color:var(--purple-deep)}
+.lang-btn.active{background:var(--purple-deep);color:white;border-color:var(--purple-deep);box-shadow:0 2px 12px rgba(160,124,197,0.4)}
+.hero{text-align:center;padding:30px 20px 24px;position:relative;z-index:1}
+.hero-decoration{display:flex;justify-content:center;align-items:center;gap:16px;margin-bottom:8px}
+.hero-line{width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--purple-deep),transparent)}
+.hero-star{font-size:1.2rem;animation:twinkle 2s ease-in-out infinite;color:var(--gold)}
+.hero-star:nth-child(2){animation-delay:0.5s}.hero-star:nth-child(3){animation-delay:1s}
+@keyframes twinkle{0%,100%{opacity:0.4;transform:scale(0.9)}50%{opacity:1;transform:scale(1.2)}}
+.hero h1{font-family:Georgia,'Times New Roman',serif;font-size:3rem;font-weight:bold;letter-spacing:0.06em;background:linear-gradient(135deg,var(--purple-dark) 0%,var(--purple-deep) 40%,#b088d0 70%,var(--purple-dark) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 2px 8px rgba(160,124,197,0.35));margin-bottom:6px}
+.hero .subtitle{font-family:Georgia,serif;font-size:1.1rem;color:var(--text-light);letter-spacing:0.12em}
+.hero .tour-badge{display:inline-block;margin-top:14px;padding:8px 24px;border-radius:20px;font-size:0.85rem;letter-spacing:0.08em;background:linear-gradient(135deg,rgba(201,177,219,0.3),rgba(240,213,224,0.35));border:1px solid rgba(201,177,219,0.4);color:var(--purple-dark);backdrop-filter:blur(8px)}
+/* ====== 竖版手风琴 ====== */
+.accordion{max-width:1200px;margin:0 auto;padding:0 20px 60px;position:relative;z-index:1;display:flex;flex-direction:row;gap:14px;height:580px;align-items:stretch}
+.acc-panel{flex:0 0 190px;border-radius:20px;overflow:hidden;background:var(--glass);backdrop-filter:blur(16px);border:1.5px solid rgba(255,255,255,0.6);box-shadow:var(--shadow-card);cursor:pointer;transition:flex 0.55s cubic-bezier(0.25,0.46,0.45,0.94),box-shadow 0.45s ease;position:relative;display:flex;flex-direction:column}
+.acc-panel.open,.acc-panel:hover{flex:0 0 500px;box-shadow:var(--shadow-hover);z-index:5}
+.acc-header{position:relative;flex:1 1 100%;background-size:cover;background-position:center;display:flex;align-items:flex-end;min-width:190px;min-height:190px;transition:flex 0.45s ease}
+.acc-panel.open .acc-header,.acc-panel:hover .acc-header{flex:0 0 240px;min-width:200px}
+.acc-header::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(60,30,80,0.8) 0%,rgba(60,30,80,0.25) 45%,rgba(60,30,80,0.05) 75%,transparent 100%);z-index:1;transition:background 0.4s}
+.acc-panel:hover .acc-header::before{background:linear-gradient(to top,rgba(60,30,80,0.9) 0%,rgba(60,30,80,0.35) 45%,rgba(60,30,80,0.08) 75%,transparent 100%)}
+.header-info{position:absolute;z-index:2;bottom:0;left:0;right:0;padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.acc-panel.open .header-info,.acc-panel:hover .header-info{align-items:flex-start;text-align:left;padding:20px 20px}
+.header-text h3{font-family:Georgia,serif;font-size:1.3rem;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,0.5);margin-bottom:4px;writing-mode:vertical-rl;letter-spacing:0.1em;transition:all 0.45s ease}
+.acc-panel.open .header-text h3,.acc-panel:hover .header-text h3{writing-mode:horizontal-tb;font-size:1.6rem;letter-spacing:0.04em}
+.header-text span{display:block;font-size:0.78rem;color:rgba(255,255,255,0.8);transition:opacity 0.3s;opacity:0.7;writing-mode:vertical-rl}
+.acc-panel.open .header-text span,.acc-panel:hover .header-text span{writing-mode:horizontal-tb;opacity:1}
+.acc-arrow{font-size:1.2rem;color:#fff;transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1);filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));margin-top:6px}
+.acc-panel.open .acc-arrow,.acc-panel:hover .acc-arrow{transform:rotate(180deg)}
+/* 展开后出现的内容区 */
+.acc-body{flex:1;overflow-y:auto;overflow-x:hidden;opacity:0;transition:opacity 0.35s ease 0.15s;background:rgba(255,255,255,0.35)}
+.acc-panel.open .acc-body,.acc-panel:hover .acc-body{opacity:1}
+.acc-body::-webkit-scrollbar{width:4px}
+.acc-body::-webkit-scrollbar-thumb{background:rgba(160,124,197,0.4);border-radius:2px}
+.acc-body-inner{padding:18px 18px 18px 42px;position:relative}
+/* timeline */
+.timeline-line{position:absolute;left:28px;top:24px;bottom:24px;width:2px;background:linear-gradient(to bottom,var(--purple),var(--gold),var(--purple-deep),var(--gold),var(--purple));border-radius:1px}
+.tl-item{position:relative;margin-bottom:14px;cursor:pointer;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.5);border:1px solid rgba(201,177,219,0.25);transition:all 0.3s ease}
+.tl-item:hover{background:rgba(255,255,255,0.8);border-color:var(--purple);transform:translateX(3px);box-shadow:0 3px 12px rgba(160,124,197,0.18)}
+.tl-item::before{content:'';position:absolute;left:-20px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--white);border:2px solid var(--purple-deep);box-shadow:0 0 6px rgba(160,124,197,0.4);z-index:2}
+.tl-item .tl-date{font-size:0.75rem;color:var(--purple-deep);font-weight:600;margin-bottom:3px}
+.tl-item .tl-main{display:flex;align-items:center;gap:8px}
+.tl-item .tl-flag{font-size:1.2rem}
+.tl-item .tl-name{font-weight:700;color:var(--purple-dark);font-size:0.9rem}
+.tl-item .tl-venue{font-size:0.78rem;color:var(--text-light)}
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(30,15,45,0.55);backdrop-filter:blur(6px);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.4s}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{background:rgba(255,255,255,0.82);backdrop-filter:blur(28px);border-radius:24px;width:740px;max-width:92vw;max-height:86vh;overflow-y:auto;box-shadow:var(--shadow-modal);border:1.5px solid rgba(255,255,255,0.7);position:relative;transform:scale(0.88) translateY(30px);transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1)}
+.modal::before{content:'';position:absolute;top:12px;left:12px;width:40px;height:40px;border-left:2px solid rgba(212,175,110,0.5);border-top:2px solid rgba(212,175,110,0.5);border-radius:8px 0 0 0;pointer-events:none}
+.modal::after{content:'';position:absolute;bottom:12px;right:12px;width:40px;height:40px;border-right:2px solid rgba(212,175,110,0.5);border-bottom:2px solid rgba(212,175,110,0.5);border-radius:0 0 8px 0;pointer-events:none}
+.modal-overlay.open .modal{transform:scale(1) translateY(0)}
+.modal-header{padding:30px 32px 0;display:flex;justify-content:space-between;align-items:flex-start}
+.modal-header .venue-city{font-family:Georgia,serif;font-size:1.7rem;color:var(--purple-dark);font-weight:bold}
+.modal-header .venue-detail{font-size:0.9rem;color:var(--text-light);margin-top:6px;line-height:1.5}
+.modal-close{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(201,177,219,0.4);background:rgba(255,255,255,0.6);font-size:1.1rem;cursor:pointer;transition:all 0.25s;display:flex;align-items:center;justify-content:center;color:var(--text-light);flex-shrink:0}
+.modal-close:hover{background:var(--purple-deep);color:white;border-color:var(--purple-deep)}
+.tab-nav{display:flex;gap:2px;padding:22px 32px 0;border-bottom:1.5px solid rgba(201,177,219,0.25)}
+.tab-btn{padding:11px 20px;border:none;background:transparent;font-size:0.88rem;color:var(--text-light);cursor:pointer;border-radius:14px 14px 0 0;transition:all 0.25s;position:relative;bottom:-1.5px;font-weight:500}
+.tab-btn:hover{color:var(--purple-deep);background:rgba(201,177,219,0.1)}
+.tab-btn.active{color:var(--purple-deep);font-weight:700;background:rgba(255,255,255,0.75);border:1.5px solid rgba(201,177,219,0.35);border-bottom-color:rgba(255,255,255,0.85)}
+.tab-content{display:none;padding:26px 32px 32px}
+.tab-content.active{display:block;animation:fadeSlide 0.3s ease}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.tab-content h3{font-family:Georgia,serif;color:var(--purple-dark);margin-bottom:16px;font-size:1.2rem;display:flex;align-items:center;gap:8px}
+.tab-content h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(201,177,219,0.4),transparent)}
+.tab-content p{line-height:1.8;margin-bottom:10px;font-size:0.92rem}
+.price-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.88rem;border-radius:12px;overflow:hidden}
+.price-table th{background:linear-gradient(135deg,rgba(201,177,219,0.3),rgba(160,124,197,0.2));padding:12px 14px;text-align:left;color:var(--purple-dark);font-weight:600}
+.price-table td{padding:12px 14px;border-bottom:1px solid rgba(201,177,219,0.2);background:rgba(255,255,255,0.3)}
+.price-table tr:last-child td{border-bottom:none}
+.memo-area{margin-top:10px}
+.memo-area textarea{width:100%;height:130px;border-radius:14px;border:1.5px solid rgba(201,177,219,0.45);padding:16px;font-size:0.9rem;font-family:inherit;resize:vertical;background:rgba(255,255,255,0.55);line-height:1.6;transition:border-color 0.25s,box-shadow 0.25s}
+.memo-area textarea:focus{outline:none;border-color:var(--purple-deep);box-shadow:0 0 0 4px rgba(160,124,197,0.12)}
+.memo-save-btn{margin-top:10px;padding:10px 24px;border-radius:22px;border:none;background:linear-gradient(135deg,var(--purple-deep),#b892d9);color:white;cursor:pointer;font-size:0.87rem;font-weight:600;transition:all 0.25s;letter-spacing:0.03em}
+.memo-save-btn:hover{transform:translateY(-1px);box-shadow:0 4px 18px rgba(160,124,197,0.4)}
+.footer{text-align:center;padding:32px 20px 44px;color:var(--text-lighter);font-size:0.84rem;position:relative;z-index:1}
+.footer-divider{width:120px;height:1.5px;margin:0 auto 20px;background:linear-gradient(90deg,transparent,var(--purple),var(--gold),var(--purple),transparent)}
+/* ====== 音乐播放器 ====== */
+.music-player{position:fixed;bottom:24px;right:24px;z-index:999;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.7);backdrop-filter:blur(16px);border-radius:28px;padding:8px 8px 8px 20px;border:1.5px solid rgba(201,177,219,0.5);box-shadow:0 4px 20px rgba(107,77,139,0.18);transition:all 0.3s ease;cursor:default}
+.music-player:hover{box-shadow:0 8px 30px rgba(107,77,139,0.28);border-color:var(--purple)}
+.music-info{display:flex;flex-direction:column;min-width:0}
+.music-info .song-title{font-weight:700;font-size:0.82rem;color:var(--purple-dark);white-space:nowrap}
+.music-info .song-artist{font-size:0.72rem;color:var(--text-light)}
+.music-btn{width:38px;height:38px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--purple-deep),#b892d9);color:white;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.25s;flex-shrink:0}
+.music-btn:hover{transform:scale(1.08);box-shadow:0 4px 16px rgba(160,124,197,0.5)}
+.music-btn.playing{background:linear-gradient(135deg,var(--purple-dark),var(--purple-deep))}
+.music-note{display:inline-block;animation:musicFloat 2s ease-in-out infinite}
+@keyframes musicFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(max-width:768px){.hero h1{font-size:1.8rem}.accordion{flex-direction:column;height:auto;gap:14px}.acc-panel{flex:0 0 auto!important;height:220px}.acc-panel.open,.acc-panel:hover{flex:0 0 auto!important;height:auto;min-height:450px}.acc-header{height:220px}.header-text h3{writing-mode:horizontal-tb!important;font-size:1.2rem!important}.header-text span{writing-mode:horizontal-tb!important}.acc-body{max-height:0;opacity:1;overflow:hidden}.acc-panel.open .acc-body,.acc-panel:hover .acc-body{max-height:600px}.modal{max-width:96vw}.tab-nav{gap:0;padding:16px 14px 0}.tab-btn{padding:8px 13px;font-size:0.76rem}.tab-content{padding:18px 16px}.modal-header{padding:22px 18px 0}.modal-header .venue-city{font-size:1.3rem}.lang-bar{padding:8px 12px}}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="lang-bar" id="langBar">
+  <button class="lang-btn active" data-lang="zh">🇨🇳 中文</button>
+  <button class="lang-btn" data-lang="en">🇺🇸 English</button>
+  <button class="lang-btn" data-lang="ko">🇰🇷 한국어</button>
+</div>
+<header class="hero">
+  <div class="hero-decoration"><span class="hero-line"></span><span class="hero-star">✦</span><span class="hero-star">✧</span><span class="hero-star">✦</span><span class="hero-line"></span></div>
+  <h1>BTS World Tour — ARIRANG</h1>
+  <p class="subtitle" data-i18n="subtitle">巡演城市旅行指南 · 2026–2027</p>
+  <div class="tour-badge">✦ 85 Shows · 35 Cities Worldwide ✦</div>
+</header>
+<div class="accordion" id="accordion"></div>
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-header"><div><div class="venue-city" id="modalCity"></div><div class="venue-detail" id="modalVenue"></div></div><button class="modal-close" id="modalClose">✕</button></div>
+    <div class="tab-nav" id="tabNav">
+      <button class="tab-btn active" data-tab="venue">🏟️ <span data-i18n="tab-venue">演出场馆</span></button>
+      <button class="tab-btn" data-tab="food">🍜 <span data-i18n="tab-food">美食推荐</span></button>
+      <button class="tab-btn" data-tab="transport">🚇 <span data-i18n="tab-transport">交通指南</span></button>
+      <button class="tab-btn" data-tab="hotel">🏨 <span data-i18n="tab-hotel">住宿参考</span></button>
+      <button class="tab-btn" data-tab="memo">📝 <span data-i18n="tab-memo">备忘录</span></button>
+    </div>
+    <div class="tab-content active" id="tab-venue"></div>
+    <div class="tab-content" id="tab-food"></div>
+    <div class="tab-content" id="tab-transport"></div>
+    <div class="tab-content" id="tab-hotel"></div>
+    <div class="tab-content" id="tab-memo">
+      <h3>📝 <span data-i18n="memo-title">我的出行备忘录</span></h3>
+      <p style="font-size:0.84rem;color:var(--text-lighter)" data-i18n="memo-desc">记录签证、行李、注意事项……关闭弹窗后内容自动保存到浏览器。</p>
+      <div class="memo-area">
+        <textarea id="memoText" data-i18n-placeholder="memo-placeholder" placeholder="在这里写下你的出行备注……"></textarea>
+        <button class="memo-save-btn" id="memoSaveBtn">💾 <span data-i18n="memo-save">保存</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="footer"><div class="footer-divider"></div><p>✨ BTS World Tour — ARIRANG <span data-i18n="footer-tagline">巡演城市旅行指南</span> ✨</p><p data-i18n="footer-more">更多城市将于 2027 年公布 · 日本、中东及其他地区</p></footer>
+
+<script>
+'use strict';
+// ==================== i18n ====================
+const i18n={zh:{subtitle:'巡演城市旅行指南 · 2026–2027','filter-all':'🌏 全部','filter-asia':'🌏 亚洲','filter-americas':'🌎 美洲','filter-europe':'🌍 欧洲','filter-oceania':'🌏 大洋洲','tab-venue':'演出场馆','tab-food':'美食推荐','tab-transport':'交通指南','tab-hotel':'住宿参考','tab-memo':'备忘录','venue-title':'🏟️ 演出场馆','venue-name':'场馆名称','venue-addr':'地址','venue-date':'演出日期','food-title':'🍜 美食推荐','food-header-food':'美食','food-header-desc':'说明','food-header-price':'参考价格','transport-title':'🚇 交通指南','hotel-title':'🏨 住宿参考','hotel-header-tier':'档次','hotel-header-local':'当地价格/晚','hotel-header-target':'约合人民币','hotel-note':'⚠️ 演唱会期间价格可能上浮30-100%，建议提前3-6个月订房。','memo-title':'📝 我的出行备忘录','memo-desc':'记录签证、行李、注意事项……关闭弹窗后内容自动保存到浏览器。','memo-placeholder':'在这里写下你的出行备注……','memo-save':'保存','footer-tagline':'巡演城市旅行指南','footer-more':'更多城市将于 2027 年公布 · 日本、中东及其他地区','food-tip-prefix':'💡 ',hotelTier:{'经济型':'经济型','舒适型':'舒适型','高档型':'高档型','青旅':'青旅','胶囊/青旅':'胶囊/青旅','商务酒店':'商务酒店','高档酒店':'高档酒店','Strip大道':'Strip大道','场馆附近(免度假村费)':'场馆附近(免度假村费)','老城Downtown':'老城Downtown','NJ场馆附近':'NJ场馆附近','曼哈顿':'曼哈顿','Hoboken/Jersey City':'Hoboken/Jersey City'}},en:{subtitle:'Tour City Travel Guide · 2026–2027','filter-all':'🌏 All','filter-asia':'🌏 Asia','filter-americas':'🌎 Americas','filter-europe':'🌍 Europe','filter-oceania':'🌏 Oceania','tab-venue':'Venue','tab-food':'Food','tab-transport':'Transport','tab-hotel':'Hotels','tab-memo':'Memo','venue-title':'🏟️ Venue Info','venue-name':'Venue','venue-addr':'Address','venue-date':'Dates','food-title':'🍜 Food Guide','food-header-food':'Food','food-header-desc':'Description','food-header-price':'Price','transport-title':'🚇 Transportation','hotel-title':'🏨 Accommodation','hotel-header-tier':'Tier','hotel-header-local':'Local Price/Night','hotel-header-target':'≈ USD','hotel-note':'⚠️ Prices may surge 30-100% during events. Book 3-6 months ahead.','memo-title':'📝 My Travel Memo','memo-desc':'Jot down visa, packing, notes… Auto-saved to your browser.','memo-placeholder':'Write your travel notes here…','memo-save':'Save','footer-tagline':'Tour City Travel Guide','footer-more':'More cities to be announced in 2027 · Japan, Middle East & beyond','food-tip-prefix':'💡 ',hotelTier:{'经济型':'Budget','舒适型':'Comfort','高档型':'Luxury','青旅':'Hostel','胶囊/青旅':'Capsule/Hostel','商务酒店':'Business Hotel','高档酒店':'Luxury Hotel','Strip大道':'The Strip','场馆附近(免度假村费)':'Near Stadium (No Resort Fee)','老城Downtown':'Downtown','NJ场馆附近':'Near Stadium NJ','曼哈顿':'Manhattan','Hoboken/Jersey City':'Hoboken/Jersey City'}},ko:{subtitle:'투어 도시 여행 가이드 · 2026–2027','filter-all':'🌏 전체','filter-asia':'🌏 아시아','filter-americas':'🌎 아메리카','filter-europe':'🌍 유럽','filter-oceania':'🌏 오세아니아','tab-venue':'공연장','tab-food':'음식','tab-transport':'교통','tab-hotel':'숙박','tab-memo':'메모','venue-title':'🏟️ 공연장 정보','venue-name':'공연장','venue-addr':'주소','venue-date':'공연일','food-title':'🍜 음식 추천','food-header-food':'음식','food-header-desc':'설명','food-header-price':'가격','transport-title':'🚇 교통 안내','hotel-title':'🏨 숙박 정보','hotel-header-tier':'등급','hotel-header-local':'현지 가격/박','hotel-header-target':'≈ 한화','hotel-note':'⚠️ 공연 기간 중 가격이 30-100% 오를 수 있습니다. 3-6개월 전 예약을 권장합니다.','memo-title':'📝 나의 여행 메모','memo-desc':'비자, 짐, 주의사항… 브라우저에 자동 저장됩니다.','memo-placeholder':'여행 메모를 작성하세요…','memo-save':'저장','footer-tagline':'투어 도시 여행 가이드','footer-more':'2027년 추가 도시 발표 예정 · 일본, 중동 및 기타 지역','food-tip-prefix':'💡 ',hotelTier:{'经济型':'이코노미','舒适型':'컴포트','高档型':'럭셔리','青旅':'호스텔','胶囊/青旅':'캡슐/호스텔','商务酒店':'비즈니스 호텔','高档酒店':'럭셔리 호텔','Strip大道':'스트립','场馆附近(免度假村费)':'경기장 근처(리조트비 무료)','老城Downtown':'다운타운','NJ场馆附近':'경기장 근처 NJ','曼哈顿':'맨해튼','Hoboken/Jersey City':'호보큰/저지시티'}}};
+let currentLang='zh';
+function t(k){return(i18n[currentLang]&&i18n[currentLang][k])||k}
+function ht(tier){return(i18n[currentLang]&&i18n[currentLang].hotelTier&&i18n[currentLang].hotelTier[tier])||tier}
+const FX={KRW:185,USD:0.138,JPY:20.5,TWD:4.35,THB:4.9,MYR:0.62,SGD:0.185,IDR:2250,PHP:7.8,HKD:1.08,EUR:0.128,GBP:0.11,AUD:0.215,CAD:0.19,MXN:2.4,COP:540,PEN:0.52,CLP:130,ARS:140,BRL:0.78};
+function toTarget(cny,lang){if(lang==='ko')return Math.round(cny*FX.KRW).toLocaleString()+'₩';if(lang==='en')return '$'+(cny*FX.USD).toFixed(0);return '¥'+cny.toLocaleString()}
+
+// ==================== 巡演数据 [n, en, ko, d, de, dk, price, cny] ====================
+const D=[
+{id:'goyang',ci:'高阳',ce:'Goyang',ck:'고양',co:'韩国',oe:'South Korea',ok:'대한민국',fl:'🇰🇷',ct:'asia',v:'Goyang Stadium',va:'京畿道高阳市一山西区',ve:'Ilsanseo-gu, Goyang',vk:'경기도 고양시 일산서구',dt:'2026.4.9, 4.11-12',sd:'20260409',
+f:[['王陵参鸡汤','Ginseng Chicken Soup','삼계탕','三代传承·六年根高丽参','3-gen recipe, 6-yr ginseng','3대째 비법, 6년근 인삼','₩15,000',370],['辣炒年糕','Spicy Rice Cakes','떡볶이','传统市场现做·加鱼饼芝士','Market-fresh, fish cake & cheese','전통시장 즉석, 어묵&치즈','₩5,000',80],['韩式烤肉','Korean BBQ','한식 불고기','牛肉烤肉套餐','Beef BBQ set','소고기 구이 세트','₩25,000-50,000',600]],
+fi:'一山湖水公园咖啡街、La Festa美食街、Deokyang-gu传统市场。人均 ₩8,000-30,000。',fe:'Ilsan Lake Park café street, La Festa food alley, Deokyang-gu Market. Avg ₩8,000-30,000.',fk:'일산호수공원 카페거리, 라페스타 맛집거리, 덕양구 전통시장. 평균 ₩8,000-30,000.',
+tr:'仁川机场→高阳:机场铁路+地铁3号线,约1.5h,₩5,000-8,000。首尔→高阳:地铁3号线直达40分钟。T-money卡搭地铁/公交。必备Naver Map。',te:'ICN→Goyang: AREX+Line 3, ~1.5h, ₩5K-8K. Seoul→Goyang: Line 3, 40min. T-money card. Must: Naver Map.',tk:'인천공항→고양: 공항철도+3호선, 약 1.5시간, ₩5,000-8,000. 서울→고양: 3호선 40분. T-money 카드. 필수: 네이버 지도.',
+h:[['经济型','₩40,000-70,000',250],['舒适型','₩70,000-150,000',550],['高档型','₩150,000-300,000',1200]]},
+
+{id:'tokyo',ci:'东京',ce:'Tokyo',ck:'도쿄',co:'日本',oe:'Japan',ok:'일본',fl:'🇯🇵',ct:'asia',v:'Tokyo Dome',va:'东京都文京区后乐1-3-61',ve:'1-3-61 Koraku, Bunkyo-ku, Tokyo',vk:'도쿄도 분쿄구 고라쿠 1-3-61',dt:'2026.4.17-18',sd:'20260417',
+f:[['一兰拉面','Ichiran Ramen','이치란 라멘','独间豚骨拉面','Solo-booth tonkotsu ramen','1인 칸막이 돈코츠 라멘','¥980-1,500',80],['筑地寿司','Tsukiji Sushi','츠키지 스시','新鲜手握寿司','Fresh hand-pressed sushi','신선한 초밥','¥2,000-5,000',200],['便利店便当','Konbini Bento','편의점 도시락','7-11/全家超值便当','7-Eleven/FamilyMart bento','세븐일레븐/훼미리마트 도시락','¥400-600',30]],
+fi:'超市晚上7点后半价便当；居酒屋happy hour饮品¥300。午餐定食比晚餐便宜一半。',fe:'Half-price bento after 7pm. Izakaya happy hour drinks ¥300. Lunch sets half of dinner.',fk:'슈퍼 오후 7시 이후 반값 도시락. 이자카야 해피아워 ¥300. 점심 정식이 저녁 절반.',
+tr:'成田→市区:N\'EX ¥3,000。羽田→市区:单轨¥500。地铁24h券¥600/72h券¥1,500。Suica卡。⚠️千万别打车!',te:'NRT→City: N\'EX ¥3,000. HND→City: Monorail ¥500. Metro 24h ¥600/72h ¥1,500. Suica. ⚠️Never taxi!',tk:'나리타→시내: N\'EX ¥3,000. 하네다→시내: 모노레일 ¥500. 24h ¥600/72h ¥1,500. 스이카. ⚠️택시 금지!',
+h:[['胶囊/青旅','¥3,000-5,000',180],['商务酒店','¥5,000-10,000',380],['高档酒店','¥25,000+',1250]]},
+
+{id:'busan',ci:'釜山',ce:'Busan',ck:'부산',co:'韩国',oe:'South Korea',ok:'대한민국',fl:'🇰🇷',ct:'asia',v:'Busan Asiad Main Stadium',va:'釜山广域市莲堤区',ve:'Yeonje-gu, Busan',vk:'부산광역시 연제구',dt:'2026.6.12-13',sd:'20260612',
+f:[['猪肉汤饭','Pork Rice Soup','돼지국밥','釜山灵魂美食','Busan soul food','부산 소울푸드','₩9,000-13,000',120],['小麦冷面','Cold Wheat Noodles','밀면','釜山特色凉面','Busan-style cold noodles','부산식 냉면','₩5,000-10,000',80],['种子糖饼','Seed Hotteok','씨앗호떡','BIFF广场必吃','BIFF Square must-eat','BIFF 광장 필수','₩2,000-3,000',30]],
+fi:'札嘎其海鲜市场、BIFF广场小吃街、西面美食街。人均 ₩5,000-15,000。',fe:'Jagalchi Fish Market, BIFF Square, Seomyeon Food Alley. Avg ₩5,000-15,000.',fk:'자갈치 수산시장, BIFF 광장, 서면 먹자골목. 평균 ₩5,000-15,000.',
+tr:'首尔→釜山:KTX约2.5h,₩60,000。市内2条地铁线,T-money通用。必备Naver Map。',te:'Seoul→Busan: KTX ~2.5h, ₩60,000. 2 metro lines. T-money. Must: Naver Map.',tk:'서울→부산: KTX 약 2.5시간, ₩60,000. 2호선. T-money. 필수: 네이버 지도.',
+h:[['经济型','₩30,000-50,000',200],['舒适型','₩60,000-150,000',550],['高档型','₩150,000-300,000',1200]]},
+
+{id:'kaohsiung',ci:'高雄',ce:'Kaohsiung',ck:'가오슝',co:'中国台湾',oe:'Taiwan, China',ok:'대만',fl:'🇹🇼',ct:'asia',v:'Kaohsiung National Stadium',va:'高雄市左营区世运大道100号',ve:'No.100, Shiyun Blvd, Zuoying',vk:'가오슝시 쭤잉구 스윈대로 100호',dt:'2026.11.19, 11.21-22',sd:'20261119',
+f:[['鸭肉饭','Duck Rice','오리밥','盐埕区60年老店','60-yr Yancheng institution','옌청구 60년 전통','NT$80-150',30],['虱目鱼','Milkfish','전어','早餐粥、鱼肚汤','Congee & belly soup','아침 죽, 생선국','NT$80-120',25],['牛肉面','Beef Noodle Soup','우육면','港园牛肉面','Gang Yuan beef noodles','강원 우육면','NT$120+',30]],
+fi:'瑞丰夜市(本地最爱)、六合夜市(观光方便)。人均NT$100-500。',fe:'Ruifeng Night Market (local fave), Liuhe Night Market. Avg NT$100-500.',fk:'루이펑 야시장(현지인), 류허 야시장. 평균 NT$100-500.',
+tr:'台北→高雄:高铁90分钟,NT$1,500(提前14天65折)。捷运红线+橘线NT$20-40,悠游卡通用。',te:'Taipei→Kaohsiung: HSR 90min, NT$1,500 (35% off 14d ahead). MRT NT$20-40. EasyCard.',tk:'타이베이→가오슝: 고속철도 90분, NT$1,500(14일 전 35% 할인). MRT NT$20-40. 이지카드.',
+h:[['经济型','NT$400-1,500',80],['舒适型','NT$2,000-3,500',500],['高档型','NT$4,000-7,500',1300]]},
+
+{id:'bangkok',ci:'曼谷',ce:'Bangkok',ck:'방콕',co:'泰国',oe:'Thailand',ok:'태국',fl:'🇹🇭',ct:'asia',v:'Rajamangala National Stadium',va:'曼谷挽甲必区',ve:'Bang Kapi, Bangkok',vk:'방콕 방카피',dt:'2026.12.3, 12.5-6',sd:'20261203',
+f:[['泰式炒河粉','Pad Thai','팟타이','国民美食','National dish','국민 음식','฿40-60',12],['芒果糯米饭','Mango Sticky Rice','망고 찹쌀밥','必吃甜品','Must-try dessert','필수 디저트','฿40-60',12],['冬阴功汤','Tom Yum Kung','똠얌꿍','酸辣虾汤','Hot & sour shrimp soup','새우 매콤새콤 수프','฿80-150',25]],
+fi:'耀华力路唐人街夜市、水门市场。街边฿40-100/餐。7-11也是美食天堂!',fe:'Yaowarat Chinatown, Pratunam. Street ฿40-100. 7-Eleven is food heaven!',fk:'야오와랏 차이나타운, 쁘라뚜남. 길거리 ฿40-100. 세븐일레븐 천국!',
+tr:'机场→市区:机场快线฿45。BTS ฿16-59/MRT ฿16-42。Grab最方便。突突车฿100-150先讲价。',te:'BKK→City: Rail Link ฿45. BTS ฿16-59/MRT ฿16-42. Grab. Tuk-tuk ฿100-150 negotiate.',tk:'수완나품→시내: 공항철도 ฿45. BTS ฿16-59/MRT ฿16-42. 그랩. 툭툭 ฿100-150 협상.',
+h:[['青旅','฿150-400',35],['舒适型','฿1,000-2,500',250],['高档型','฿3,000+',640]]},
+
+{id:'kualalumpur',ci:'吉隆坡',ce:'Kuala Lumpur',ck:'쿠알라룸푸르',co:'马来西亚',oe:'Malaysia',ok:'말레이시아',fl:'🇲🇾',ct:'asia',v:'TM Stadium Nasional',va:'Bukit Jalil, Kuala Lumpur',ve:'Bukit Jalil, KL',vk:'부킷 잘릴, 쿠알라룸푸르',dt:'2026.12.12-13',sd:'20261212',
+f:[['椰浆饭','Nasi Lemak','나시 르막','国民美食·椰奶饭+参巴酱','Coconut rice + sambal','코코넛밥+삼발','MYR 5-12',18],['炒粿条','Char Kway Teow','차꿰이티아우','槟城经典炒粉','Penang fried noodles','페낭식 볶음면','MYR 7-15',22],['沙爹','Satay','사테','烤肉串配花生酱','Grilled skewers+peanut','꼬치+땅콩소스','MYR 0.80-1.50/st',2]],
+fi:'亚罗街(Jalan Alor)夜市、Lot 10十号胡同、茨厂街。街边MYR 5-15。',fe:'Jalan Alor night market, Lot 10 Hutong, Petaling St. Street MYR 5-15.',fk:'잘란 알로르 야시장, Lot 10, 페탈링 스트리트. 길거리 MYR 5-15.',
+tr:'KLIA→市区:KLIA Ekspres 28分钟MYR 55。MRT/LRT MYR 1.20-6。Grab MYR 8-25。一日通票MYR 10。',te:'KLIA→City: KLIA Ekspres 28min MYR 55. MRT/LRT MYR 1.20-6. Grab MYR 8-25. Day pass MYR 10.',tk:'KLIA→시내: KLIA 익스프레스 28분 MYR 55. MRT/LRT MYR 1.20-6. 그랩 MYR 8-25. 1일 패스 MYR 10.',
+h:[['经济型','MYR 40-80',80],['舒适型','MYR 150-300',300],['高档型','MYR 400-700',700]]},
+
+{id:'singapore',ci:'新加坡',ce:'Singapore',ck:'싱가포르',co:'新加坡',oe:'Singapore',ok:'싱가포르',fl:'🇸🇬',ct:'asia',v:'National Stadium',va:'1 Stadium Drive, Singapore',ve:'1 Stadium Drive',vk:'1 스타디움 드라이브',dt:'2026.12.17, 12.19-20, 12.22',sd:'20261217',
+f:[['海南鸡饭','Hainanese Chicken Rice','하이난 치킨라이스','国民级美食','National favorite','국민 음식','SGD 4-6',30],['叻沙','Laksa','락사','椰奶咖喱面','Coconut curry noodles','코코넛 커리면','SGD 5-8',38],['辣椒螃蟹','Chili Crab','칠리 크랩','招牌大菜(2-3人)','Signature dish (2-3pax)','시그니처(2-3인)','SGD 70-120',500]],
+fi:'麦士威熟食中心、老巴刹、牛车水大厦。熟食中心SGD 3-8/餐。自来水可直饮!',fe:'Maxwell Food Centre, Lau Pa Sat, Chinatown Complex. Hawker SGD 3-8. Tap water safe!',fk:'맥스웰 푸드센터, 라우파삿, 차이나타운. SGD 3-8. 수돗물 안전!',
+tr:'樟宜→市区:MRT SGD 2.04约30-40分钟。MRT最高SGD 2.50。1日通票SGD 17。Grab方便。',te:'Changi→City: MRT SGD 2.04 ~30-40min. MRT max SGD 2.50. 1-day SGD 17. Grab.',tk:'창이→시내: MRT SGD 2.04 약 30-40분. MRT 최대 SGD 2.50. 1일 SGD 17. 그랩.',
+h:[['青旅','SGD 25-50',180],['舒适型','SGD 100-250',900],['高档型','SGD 400+',2200]]},
+
+{id:'jakarta',ci:'雅加达',ce:'Jakarta',ck:'자카르타',co:'印度尼西亚',oe:'Indonesia',ok:'인도네시아',fl:'🇮🇩',ct:'asia',v:'Gelora Bung Karno Main Stadium',va:'Senayan, Central Jakarta',ve:'Senayan, Central Jakarta',vk:'스나얀, 중부 자카르타',dt:'2026.12.26-27, 12.29',sd:'20261226',
+f:[['印尼炒饭','Nasi Goreng','나시 고렝','国民美食','National dish','국민 음식','Rp 15K-40K',10],['沙爹','Sate','사테','烤肉串配花生酱','Grilled skewers+peanut','꼬치+땅콩소스','Rp 20K-40K',15],['巴东牛肉','Rendang','르당','慢炖椰奶牛肉','Slow-cooked coconut beef','코코넛 소고기 스튜','Rp 30K-60K',20]],
+fi:'Benhil区街边摊、Plaza Senayan美食广场。街边Rp 15K-40K,餐厅Rp 60K-150K。',fe:'Benhil street stalls, Plaza Senayan food court. Street Rp 15K-40K.',fk:'벤힐 길거리, 플라자 스나얀 푸드코트. 길거리 Rp 15K-40K.',
+tr:'机场→市区:Railink ~Rp 50K-70K。MRT Rp 3K-14K。BRT Rp 3,500。Gojek最快。⚠️交通极堵!',te:'CGK→City: Railink ~Rp 50K-70K. MRT Rp 3K-14K. BRT Rp 3,500. Gojek. ⚠️Gridlock!',tk:'공항→시내: Railink ~Rp 50K-70K. MRT Rp 3K-14K. BRT Rp 3,500. 고젝. ⚠️교통체증!',
+h:[['经济型','Rp 150K-400K',100],['舒适型','Rp 500K-1.2M',380],['高档型','Rp 1.5M+',700]]},
+
+{id:'hongkong',ci:'香港',ce:'Hong Kong',ck:'홍콩',co:'中国',oe:'China',ok:'중국',fl:'🇭🇰',ct:'asia',v:'Kai Tak Stadium',va:'九龙启德',ve:'Kai Tak, Kowloon',vk:'가우룽 카이탁',dt:'2027.3.4, 3.6-7',sd:'20270304',
+f:[['点心','Dim Sum','딤섬','添好运米其林点心','Tim Ho Wan Michelin dim sum','팀호완 미슐랭 딤섬','HKD 30-60/笼',35],['烧味饭','Siu Mei Rice','시우메이','叉烧/烧鹅/油鸡','Char siu/roast goose','차슈/구운 거위','HKD 40-80',50],['咖喱鱼蛋','Curry Fish Balls','카레 어묵','庙街夜市经典','Temple St night market','템플 야시장','HKD 10-20',12]],
+fi:'庙街夜市、添好运、澳洲牛奶公司。茶餐厅HKD 40-80,餐厅HKD 100-300。',fe:'Temple St, Tim Ho Wan, Australia Dairy Co. Cha chaan teng HKD 40-80.',fk:'템플스트리트, 팀호완, 오스트레일리아. 차찬텡 HKD 40-80.',
+tr:'机场→市区:机场快线24分钟HKD 115。启德:屯马线启德站D出口步行5分钟。八达通卡。',te:'HKG→City: Airport Express 24min HKD 115. Kai Tak: Tuen Ma Line Exit D 5min walk. Octopus.',tk:'공항→시내: 공항철도 24분 HKD 115. 카이탁: 튄마선 D출구 5분. 옥토퍼스.',
+h:[['经济型','HKD 250-500',280],['舒适型','HKD 600-1,200',700],['高档型','HKD 1,500+',1500]]},
+
+{id:'manila',ci:'马尼拉/布拉干',ce:'Manila/Bulacan',ck:'마닐라/불라칸',co:'菲律宾',oe:'Philippines',ok:'필리핀',fl:'🇵🇭',ct:'asia',v:'Philippine Sports Stadium',va:'Ciudad de Victoria, Bocaue, Bulacan',ve:'Ciudad de Victoria, Bocaue',vk:'시우다드 데 빅토리아, 보카우에',dt:'2027.3.13-14, 3.16',sd:'20270313',
+f:[['Adobo','Adobo','아도보','酱油醋炖肉·国民菜','Soy-vinegar braised meat','간장식초 조림','₱60-200',13],['Sisig','Sisig','시시그','铁板碎猪肉','Sizzling chopped pork','철판 돼지고기','₱100-250',25],['Halo-Halo','Halo-Halo','할로할로','菲式刨冰甜品','Shaved ice dessert','빙수 디저트','₱60-150',13]],
+fi:'Binondo唐人街(世界最老)、Carinderias、Jollibee。街边₱50-100。',fe:'Binondo Chinatown (oldest), carinderias, Jollibee. Street ₱50-100.',fk:'비논도 차이나타운, 카린데리아, 졸리비. 길거리 ₱50-100.',
+tr:'马尼拉机场→市区:Grab ₱300-600(最安全)。市区→布拉干:NLEX Bocaue出口约1.5-2h。活动日有穿梭巴士。',te:'MNL→City: Grab ₱300-600. City→Bulacan: NLEX Bocaue exit ~1.5-2h. Event shuttles.',tk:'공항→시내: 그랩 ₱300-600. 시내→불라칸: NLEX 보카우에 약 1.5-2h. 셔틀 운행.',
+h:[['青旅','₱500-800',70],['舒适型','₱2,500-5,000',380],['高档型','₱5,500+',750]]},
+// ──── 美洲 ────
+{id:'tampa',ci:'坦帕',ce:'Tampa',ck:'탬파',co:'美国',oe:'USA',ok:'미국',fl:'🇺🇸',ct:'americas',v:'Raymond James Stadium',va:'4201 N Dale Mabry Hwy, Tampa, FL',ve:'4201 N Dale Mabry Hwy, Tampa, FL',vk:'탬파, 플로리다',dt:'2026.4.25-26, 4.28',sd:'20260425',f:[['古巴三明治','Cuban Sandwich','쿠바 샌드위치','坦帕招牌','Tampa signature','탬파 시그니처','$10-15',90],['佛州海鲜','Florida Seafood','플로리다 해산물','墨西哥湾鲜产','Gulf Coast fresh','걸프코스트 해산물','$15-30',160],['Key Lime Pie','Key Lime Pie','키라임 파이','佛州经典甜点','Classic FL dessert','플로리다 디저트','$6-10',60]],fi:'场馆周边Miller\'s Ale House、La Teresita古巴菜。人均$15-30。',fe:'Miller\'s Ale House, La Teresita Cuban. Avg $15-30.',fk:'밀러스 에일 하우스, 라 테레시타 쿠바. 평균 $15-30.',tr:'坦帕机场→场馆约10-15分钟车程。TECO电车免费(仅限市区)。Uber/Lyft最方便。停车$40。',te:'TPA→Stadium ~10-15min. TECO streetcar free (downtown). Uber/Lyft. Parking $40.',tk:'탬파공항→경기장 약 10-15분. TECO 트램 무료. 우버/리프트. 주차 $40.',h:[['经济型','$100-150',900],['舒适型','$150-250',1400],['高档型','$250-400+',2300]]},
+{id:'elpaso',ci:'埃尔帕索',ce:'El Paso',ck:'엘파소',co:'美国',oe:'USA',ok:'미국',fl:'🇺🇸',ct:'americas',v:'Sun Bowl Stadium',va:'El Paso, Texas',ve:'El Paso, TX',vk:'엘파소, 텍사스',dt:'2026.5.2-3',sd:'20260502',f:[['Tex-Mex','Tex-Mex','텍스멕스','德州墨西哥融合菜','Texas-Mexico fusion','텍사스-멕시코 퓨전','$10-20',100],['德州牛排','Texas Steak','텍사스 스테이크','正宗德州烧烤牛排','Authentic TX steak','정통 텍사스 스테이크','$20-40',200]],fi:'边境城市风味独特,Tex-Mex是最大特色。人均$10-25。',fe:'Unique border flavors, Tex-Mex highlight. Avg $10-25.',fk:'독특한 국경도시 맛, 텍스멕스 하이라이트. 평균 $10-25.',tr:'以Uber/Lyft为主,停车约$15-30。埃尔帕索机场到市区约15分钟。',te:'Uber/Lyft, parking ~$15-30. ELP→Downtown ~15min.',tk:'우버/리프트, 주차 $15-30. 공항→시내 15분.',h:[['经济型','$70-100',550],['舒适型','$120-180',1000],['高档型','$200+',1500]]},
+{id:'mexicocity',ci:'墨西哥城',ce:'Mexico City',ck:'멕시코시티',co:'墨西哥',oe:'Mexico',ok:'멕시코',fl:'🇲🇽',ct:'americas',v:'Estadio GNP Seguros',va:'Mexico City',ve:'Mexico City',vk:'멕시코시티',dt:'2026.5.7, 5.9-10',sd:'20260507',f:[['Tacos al Pastor','Tacos al Pastor','타코 알 파스토르','转炉烤肉塔可','Spit-grilled pork tacos','회전구이 돼지고기 타코','MXN 15-30/个',8],['Quesadillas','Quesadillas','케사디야','芝士夹饼','Cheese-filled tortilla','치즈 토르티야','MXN 20-40',12],['Churros','Churros','추로스','西班牙油条','Spanish-style churros','스페인식 추로스','MXN 30-60',18]],fi:'街边MXN 50-100/餐,餐厅MXN 150-400。街头塔可摊位是灵魂。',fe:'Street MXN 50-100, restaurants MXN 150-400. Taco stands are the soul.',fk:'길거리 MXN 50-100, 레스토랑 MXN 150-400. 타코가 진짜.',tr:'地铁Metro MXN 5一票通。Uber市区MXN 50-150。⚠️避免深夜独自打车。',te:'Metro MXN 5 flat. Uber MXN 50-150. ⚠️Avoid solo taxi late night.',tk:'지하철 MXN 5. 우버 MXN 50-150. ⚠️늦은 밤 혼자 택시 금지.',h:[['经济型','MXN 400-800',200],['舒适型','MXN 1,000-2,500',550],['高档型','MXN 3,000+',1300]]},
+{id:'stanford',ci:'斯坦福',ce:'Stanford',ck:'스탠퍼드',co:'美国',oe:'USA',ok:'미국',fl:'🇺🇸',ct:'americas',v:'Stanford Stadium',va:'Stanford University, CA',ve:'Stanford University, CA',vk:'스탠퍼드대, 캘리포니아',dt:'2026.5.16-17, 5.19',sd:'20260516',f:[['加州融合菜','Californian Fusion','캘리포니아 퓨전','Palo Alto市中心','Palo Alto downtown','팔로알토 시내','$15-35',160],['亚洲美食','Asian Cuisine','아시안 요리','硅谷亚洲菜丰富','Silicon Valley Asian','실리콘밸리 아시안','$12-25',120]],fi:'Palo Alto市中心餐饮丰富,亚洲美食选择多。人均$15-30。⚠️湾区住宿全美最贵。',fe:'Palo Alto downtown, lots of Asian options. Avg $15-30. ⚠️Bay Area hotels priciest in US.',fk:'팔로알토 시내, 아시안 옵션 많음. 평균 $15-30. ⚠️베이 지역 숙박비 미국 최고가.',tr:'旧金山SFO→斯坦福:Caltrain约30分钟。Uber/Lyft穿梭湾区最方便。提前3-6个月订房。',te:'SFO→Stanford: Caltrain ~30min. Uber/Lyft. Book 3-6 months ahead.',tk:'SFO→스탠퍼드: 칼트레인 약 30분. 우버/리프트. 3-6개월 전 예약.',h:[['经济型','$120-180',1000],['舒适型','$200-350',1800],['高档型','$400+',3000]]},
+{id:'lasvegas',ci:'拉斯维加斯',ce:'Las Vegas',ck:'라스베이거스',co:'美国',oe:'USA',ok:'미국',fl:'🇺🇸',ct:'americas',v:'Allegiant Stadium',va:'Las Vegas Strip南端',ve:'South Strip, Las Vegas',vk:'스트립 남쪽, 라스베이거스',dt:'2026.5.23-24, 5.27-28',sd:'20260523',f:[['In-N-Out Burger','In-N-Out Burger','인앤아웃 버거','加州网红汉堡·场馆旁','CA icon, near stadium','캘리포니아 아이콘','$8-12',70],['Rollin\' Smoke BBQ','Rollin\' Smoke BBQ','롤린스모크 BBQ','场馆内阿肯色烤肉','In-stadium Arkansas BBQ','경기장 내 바비큐','$15-25',130],['Buffet自助','Buffet','뷔페','拉斯维加斯招牌','Vegas signature buffet','베이거스 시그니처','$30-70',350]],fi:'Strip大道世界级餐厅林立。Hacienda天桥步行到场馆免费!',fe:'World-class Strip dining. Hacienda pedestrian bridge to stadium free!',fk:'스트립 세계적 레스토랑. 하시엔다 보행교로 경기장 무료!',tr:'Hacienda人行天桥从Mandalay Bay步行到场馆,免费!⚠️散场Uber飙到$80-120,走回Strip再打车。Monorail 24h。',te:'Hacienda bridge free from Mandalay Bay. ⚠️Post-event Uber $80-120! Walk back to Strip. Monorail 24h.',tk:'하시엔다 보행교 무료. ⚠️공연 후 우버 $80-120! 스트립까지 걸어서. 모노레일 24h.',h:[['Strip大道','$150-500',1300],['场馆附近(免度假村费)','$200-300',1600],['老城Downtown','$80-150',700]]},
+{id:'eastrutherford',ci:'东卢瑟福',ce:'East Rutherford',ck:'이스트러더퍼드',co:'美国',oe:'USA',ok:'미국',fl:'🇺🇸',ct:'americas',v:'MetLife Stadium',va:'1 MetLife Stadium Dr, East Rutherford, NJ',ve:'1 MetLife Stadium Dr, NJ',vk:'1 멧라이프 스타디움 Dr, NJ',dt:'2026.8.1-2',sd:'20260801',f:[['Yard House','Yard House','야드 하우스','American Dream Mall内','In American Dream Mall','아메리칸드림몰 내','$15-25',130],['Shake Shack','Shake Shack','쉐이크쉑','经典美式汉堡','Classic American burger','클래식 버거','$8-14',70]],fi:'American Dream Mall就在旁边。曼哈顿出发前在Hudson Yards吃。',fe:'American Dream Mall next door. Eat at Hudson Yards before heading over.',fk:'아메리칸드림몰 바로 옆. 허드슨야즈에서 식사 후 출발.',tr:'曼哈顿→场馆:NJ Transit→Secaucus→Meadowlands线,$12-18往返。⚠️Meadowlands线只在活动日运营。',te:'NYC→Stadium: NJ Transit→Secaucus→Meadowlands, $12-18 RT. ⚠️Event days only.',tk:'뉴욕→경기장: NJ Transit→Secaucus→Meadowlands, $12-18 왕복. ⚠️이벤트일에만.',h:[['NJ场馆附近','$150-300',1300],['曼哈顿','$250-500',2500],['Hoboken/Jersey City','$180-350',1600]]},
+{id:'foxborough',ci:'福克斯堡',ce:'Foxborough',ck:'폭스버러',co:'美国',oe:'USA',ok:'미국',fl:'🇺🇸',ct:'americas',v:'Gillette Stadium',va:'Foxborough, MA (近波士顿)',ve:'Foxborough, MA (near Boston)',vk:'폭스버러, MA (보스턴 근처)',dt:'2026.8.5-6',sd:'20260805',f:[['龙虾卷','Lobster Roll','랍스터 롤','新英格兰必吃','New England must-eat','뉴잉글랜드 필수','$18-30',160],['蛤蜊浓汤','Clam Chowder','클램 차우더','波士顿经典','Boston classic','보스턴 클래식','$8-14',70]],fi:'波士顿海鲜闻名,Legal Sea Foods品质保证。',fe:'Boston seafood famous. Legal Sea Foods reliable.',fk:'보스턴 해산물 유명. 리갈 시푸드 신뢰.',tr:'波士顿→Foxborough:MBTA Patriot Train活动日运营。停车$40-60。',te:'Boston→Foxborough: MBTA Patriot Train event days. Parking $40-60.',tk:'보스턴→폭스버러: MBTA 패트리어트 열차. 주차 $40-60.',h:[['经济型','$100-170',900],['舒适型','$180-300',1600],['高档型','$300+',2200]]},
+{id:'baltimore',ci:'巴尔的摩',ce:'Baltimore',ck:'볼티모어',co:'美国',oe:'USA',ok:'미국',fl:'🇺🇸',ct:'americas',v:'M&T Bank Stadium',va:'Baltimore, Maryland',ve:'Baltimore, MD',vk:'볼티모어, 메릴랜드',dt:'2026.8.10-11',sd:'20260810',f:[['马里兰蓝蟹','MD Blue Crab','메릴랜드 블루크랩','Chesapeake Bay特产','Chesapeake Bay specialty','체서피크만 특산','$25-50',250],['蟹肉饼','Crab Cake','크랩 케이크','Old Bay调味','Old Bay seasoned','올드베이 시즈닝','$15-25',130]],fi:'马里兰蓝蟹必吃。距华盛顿DC约1小时火车。',fe:'MD blue crab a must. ~1h train to Washington DC.',fk:'메릴랜드 블루크랩 필수. DC까지 기차 1시간.',tr:'Baltimore Light Rail直达场馆。距DC约1小时火车。Uber/Lyft方便。',te:'Light Rail to stadium. ~1h train to DC. Uber/Lyft.',tk:'라이트레일 경기장 직행. DC까지 기차 1시간.',h:[['经济型','$90-140',800],['舒适型','$150-250',1400],['高档型','$250+',2000]]},
+{id:'arlington',ci:'阿灵顿',ce:'Arlington',ck:'알링턴',co:'美国',oe:'USA',ok:'미국',fl:'🇺🇸',ct:'americas',v:'AT&T Stadium',va:'Arlington, TX (近达拉斯)',ve:'Arlington, TX (near Dallas)',vk:'알링턴, TX (댈러스 근처)',dt:'2026.8.15-16',sd:'20260815',f:[['德州BBQ','Texas BBQ','텍사스 바비큐','牛胸肉Brisket','Beef brisket','소고기 브리스킷','$15-30',160],['Tex-Mex','Tex-Mex','텍스멕스','德州墨西哥菜','TX-Mexican cuisine','텍사스-멕시코','$10-20',100]],fi:'德州烤肉是灵魂美食。Arlington也有Six Flags乐园。',fe:'Texas BBQ is soul food. Six Flags nearby.',fk:'텍사스 바비큐 소울푸드. 식스플래그스 근처.',tr:'达拉斯/沃斯堡以自驾为主,Uber方便。停车$40-80。',te:'DFW car-centric, Uber works. Parking $40-80.',tk:'DFW 차량 중심, 우버 이용. 주차 $40-80.',h:[['经济型','$80-130',650],['舒适型','$140-250',1300],['高档型','$250+',2000]]},
+{id:'toronto',ci:'多伦多',ce:'Toronto',ck:'토론토',co:'加拿大',oe:'Canada',ok:'캐나다',fl:'🇨🇦',ct:'americas',v:'Rogers Stadium',va:'Toronto, Ontario',ve:'Toronto, Ontario',vk:'토론토, 온타리오',dt:'2026.8.22-23',sd:'20260822',f:[['Poutine','Poutine','푸틴','肉汁芝士薯条','Fries+gravy+cheese curds','감튀+그레이비+치즈','CAD 8-15',60],['培根三明治','Peameal Bacon Sandwich','피밀 베이컨 샌드위치','多伦多经典','Toronto classic','토론토 클래식','CAD 8-12',50]],fi:'圣劳伦斯市场必去。多元文化美食(唐人街/小意大利/Koreatown)。',fe:'St. Lawrence Market a must. Multicultural: Chinatown/Little Italy/Koreatown.',fk:'세인트로렌스 마켓 필수. 차이나타운/리틀이탈리아/코리아타운.',tr:'皮尔逊机场→市区:UP Express 25分钟CAD 12.35。TTC地铁+公交,PRESTO卡。',te:'YYZ→City: UP Express 25min CAD 12.35. TTC subway+bus, PRESTO card.',tk:'YYZ→시내: UP 25분 CAD 12.35. TTC 지하철+버스, PRESTO 카드.',h:[['经济型','CAD 80-150',500],['舒适型','CAD 160-300',1000],['高档型','CAD 350+',1900]]},
+{id:'chicago',ci:'芝加哥',ce:'Chicago',ck:'시카고',co:'美国',oe:'USA',ok:'미국',fl:'🇺🇸',ct:'americas',v:'Soldier Field',va:'芝加哥湖畔',ve:'Chicago Lakefront',vk:'시카고 호숫가',dt:'2026.8.27-28',sd:'20260827',f:[['深盘披萨','Deep Dish Pizza','딥디시 피자','芝加哥标志','Chicago icon','시카고 아이콘','$15-25',130],['芝加哥热狗','Chicago Hot Dog','시카고 핫도그','罂粟籽面包+全配料','Poppy seed bun+toppings','양귀비빵+토핑','$5-8',40]],fi:'Giordano\'s/Lou Malnati\'s深盘披萨必试。意大利牛肉三明治也是本地特色。',fe:'Giordano\'s/Lou Malnati\'s deep dish a must. Italian beef also local.',fk:'조르다노/루말나티 딥디시 필수. 이탈리안 비프도 현지식.',tr:'CTA"L"地铁贯穿全城,24h通票$5。场馆靠近市区,公共交通可达。',te:'CTA "L" citywide, 24h pass $5. Stadium near downtown.',tk:'CTA "L" 전역, 24h $5. 경기장 시내 근처.',h:[['经济型','$100-160',900],['舒适型','$180-300',1600],['高档型','$300+',2200]]},
+{id:'losangeles',ci:'洛杉矶',ce:'Los Angeles',ck:'로스앤젤레스',co:'美国',oe:'USA',ok:'미국',fl:'🇺🇸',ct:'americas',v:'SoFi Stadium',va:'Inglewood, California',ve:'Inglewood, CA',vk:'잉글우드, 캘리포니아',dt:'2026.9.1-2, 9.5-6',sd:'20260901',f:[['Tacos 1986','Tacos 1986','타코 1986','Tijuana式塔可','Tijuana-style tacos','티후아나식 타코','$8-15',80],['韩国城BBQ','K-Town BBQ','코리아타운 BBQ','Park\'s BBQ等','Park\'s BBQ & more','박스 BBQ 등','$25-50',250],['In-N-Out','In-N-Out','인앤아웃','加州标配','CA staple','캘리포니아 필수','$6-10',50]],fi:'Grand Central Market美食天堂。场馆内Loteria Ranch、Pink\'s Hot Dogs。',fe:'Grand Central Market food paradise. Inside: Loteria Ranch, Pink\'s Hot Dogs.',fk:'그랜드센트럴마켓 천국. 경기장 내: 로테리아랜치, 핑크스핫도그.',tr:'Metro C/K线→Hawthorne/Lennox站,免费接驳车。日票$5!⚠️散场Uber 3-5倍,等20-45分钟。',te:'Metro C/K→Hawthorne/Lennox, free shuttle. Day $5! ⚠️Uber 3-5x post-event, wait 20-45min.',tk:'메트로 C/K→호손/레녹스, 무료셔틀. $5! ⚠️우버 3-5배, 20-45분 대기.',h:[['经济型','$120-180',1000],['舒适型','$200-350',1800],['高档型','$350-800+',3800]]},
+{id:'bogota',ci:'波哥大',ce:'Bogotá',ck:'보고타',co:'哥伦比亚',oe:'Colombia',ok:'콜롬비아',fl:'🇨🇴',ct:'americas',v:'Estadio El Campín',va:'Bogotá, Colombia',ve:'Bogotá',vk:'보고타',dt:'2026.10.2-3',sd:'20261002',f:[['Bandeja Paisa','Bandeja Paisa','반데하 파이사','安第斯拼盘','Andean platter','안데스 플래터','COP 20K-40K',50],['Ajiaco','Ajiaco','아히아코','鸡肉土豆汤','Chicken potato soup','닭고기 감자 수프','COP 15K-25K',35]],fi:'Arepas玉米饼随处可见。注意安全,避免深夜独自外出。',fe:'Arepas everywhere. Stay safe, avoid solo late-night.',fk:'아레파스 어디서나. 안전 유의, 늦은 밤 혼자 외출 금지.',tr:'TransMilenio BRT快速公交。Uber/DiDi。⚠️避开偏僻地区。',te:'TransMilenio BRT. Uber/DiDi. ⚠️Avoid sketchy areas.',tk:'BRT. 우버/디디. ⚠️위험지역 피하기.',h:[['经济型','COP 60K-120K',150],['舒适型','COP 150K-350K',400],['高档型','COP 400K+',800]]},
+{id:'lima',ci:'利马',ce:'Lima',ck:'리마',co:'秘鲁',oe:'Peru',ok:'페루',fl:'🇵🇪',ct:'americas',v:'Estadio San Marcos',va:'Lima, Peru',ve:'Lima',vk:'리마',dt:'2026.10.7, 10.9-10',sd:'20261007',f:[['Ceviche','Ceviche','세비체','柠檬腌生鱼','Citrus-cured fish','감귤절임 생선','PEN 25-50',55],['Lomo Saltado','Lomo Saltado','로모 살타도','秘鲁炒牛肉','Peruvian stir-fried beef','페루식 소고기볶음','PEN 30-60',70]],fi:'利马是世界美食之都,海鲜新鲜便宜。Pisco Sour必喝。',fe:'Lima is a culinary capital, fresh cheap seafood. Pisco Sour a must.',fk:'리마는 미식 수도, 신선한 해산물. 피스코 사워 필수.',tr:'Metropolitano BRT。Uber/Beat。机场到市区约40分钟。',te:'Metropolitano BRT. Uber/Beat. Airport→City ~40min.',tk:'BRT. 우버/비트. 공항→시내 40분.',h:[['经济型','PEN 50-120',130],['舒适型','PEN 150-350',380],['高档型','PEN 400+',850]]},
+{id:'santiago',ci:'圣地亚哥',ce:'Santiago',ck:'산티아고',co:'智利',oe:'Chile',ok:'칠레',fl:'🇨🇱',ct:'americas',v:'Estadio Nacional',va:'Santiago, Chile',ve:'Santiago',vk:'산티아고',dt:'2026.10.14, 10.16-17',sd:'20261014',f:[['Empanadas','Empanadas','엠파나다','智利馅饼','Chilean turnover','칠레식 파이','CLP 2K-5K',20],['Completo','Completo','콤플레토','智利热狗','Chilean hot dog','칠레식 핫도그','CLP 3K-6K',28]],fi:'智利葡萄酒世界闻名,配Empanadas绝佳。',fe:'Chilean wine world-famous, perfect with empanadas.',fk:'칠레 와인 세계적, 엠파나다와 환상궁합.',tr:'圣地亚哥地铁覆盖完善,Bip!卡通用。',te:'Santiago Metro extensive, Bip! card.',tk:'산티아고 지하철 광범위, Bip! 카드.',h:[['经济型','CLP 25K-50K',250],['舒适型','CLP 60K-120K',600],['高档型','CLP 150K+',1300]]},
+{id:'buenosaires',ci:'布宜诺斯艾利斯',ce:'Buenos Aires',ck:'부에노스아이레스',co:'阿根廷',oe:'Argentina',ok:'아르헨티나',fl:'🇦🇷',ct:'americas',v:'Estadio Único de La Plata',va:'La Plata (距布市约60km)',ve:'La Plata (~60km from BA)',vk:'라플라타 (약 60km)',dt:'2026.10.21, 10.23-24',sd:'20261021',f:[['Asado','Asado','아사도','阿根廷烤肉','Argentine BBQ','아르헨티나 바비큐','ARS 8K-20K',80],['Empanadas','Empanadas','엠파나다','阿根廷馅饼','Argentine turnover','아르헨티나식 파이','ARS 1.5K-3K',15]],fi:'阿根廷烤肉+Malbec红酒绝配。Dulce de Leche甜点必试。',fe:'Asado+Malbec perfect. Dulce de Leche a must.',fk:'아사도+말벡 환상. 둘세 데 레체 필수.',tr:'布市→La Plata:火车或大巴约1小时。SUBE卡乘公交。',te:'BA→La Plata: Train/bus ~1h. SUBE card.',tk:'부에노스→라플라타: 기차/버스 1시간. SUBE 카드.',h:[['经济型','ARS 15K-30K',200],['舒适型','ARS 40K-80K',500],['高档型','ARS 100K+',1100]]},
+{id:'saopaulo',ci:'圣保罗',ce:'São Paulo',ck:'상파울루',co:'巴西',oe:'Brazil',ok:'브라질',fl:'🇧🇷',ct:'americas',v:'Estádio do MorumBIS',va:'São Paulo, Brazil',ve:'São Paulo',vk:'상파울루',dt:'2026.10.28, 10.30-31',sd:'20261028',f:[['芝士面包球','Pão de Queijo','팡 데 케이조','巴西国民小吃','Brazilian cheese bread','브라질 치즈빵','BRL 5-15',10],['Feijoada','Feijoada','페이조아다','黑豆炖肉','Black bean stew','검은콩 스튜','BRL 40-80',70]],fi:'巴西烤肉Rodízio吃到饱模式,性价比高。',fe:'Brazilian BBQ Rodízio all-you-can-eat, great value.',fk:'브라질 바비큐 호지지우 무제한, 가성비 최고.',tr:'圣保罗地铁Metrô覆盖主要区域。Uber/99打车方便。',te:'São Paulo Metrô. Uber/99.',tk:'상파울루 지하철. 우버/99.',h:[['经济型','BRL 80-180',150],['舒适型','BRL 200-450',380],['高档型','BRL 500+',800]]},
+// ──── 欧洲 ────
+{id:'madrid',ci:'马德里',ce:'Madrid',ck:'마드리드',co:'西班牙',oe:'Spain',ok:'스페인',fl:'🇪🇸',ct:'europe',v:'Riyadh Air Metropolitano',va:'Av. Luis Aragonés, 4, Madrid',ve:'Av. Luis Aragonés, 4, Madrid',vk:'아베니다 루이스 아라고네스 4',dt:'2026.6.26-27',sd:'20260626',f:[['Churros+巧克力','Churros & Chocolate','추로스+초콜릿','马德里经典早餐','Madrid classic breakfast','마드리드 클래식','€3-5',35],['鱿鱼三明治','Calamari Sandwich','오징어 샌드위치','Plaza Mayor名物','Plaza Mayor specialty','플라자마요르 명물','€4-7',45],['Tapas','Tapas','타파스','各式小菜配酒','Small plates with wine','소플레이트+와인','€3-6/盘',35]],fi:'Plaza Mayor周边鱿鱼三明治名店。Tapas文化:点酒送小菜。',fe:'Plaza Mayor calamari sandwich. Tapas culture: drink→free tapa.',fk:'플라자마요르 오징어 샌드위치. 타파스: 음료→무료 타파.',tr:'马德里机场→市区:地铁8号线约20-30分钟。地铁10次票€12.20。',te:'MAD→City: Metro L8 20-30min. 10-trip ticket €12.20.',tk:'공항→시내: 8호선 20-30분. 10회권 €12.20.',h:[['经济型','€40-70',380],['舒适型','€80-150',850],['高档型','€180+',1500]]},
+{id:'brussels',ci:'布鲁塞尔',ce:'Brussels',ck:'브뤼셀',co:'比利时',oe:'Belgium',ok:'벨기에',fl:'🇧🇪',ct:'europe',v:'King Baudouin Stadium',va:'Brussels',ve:'Brussels',vk:'브뤼셀',dt:'2026.7.1-2',sd:'20260701',f:[['华夫饼','Belgian Waffle','벨기에 와플','列日/布鲁塞尔两种','Liège/Brussels style','리에주/브뤼셀식','€3-6',35],['比利时薯条','Belgian Fries','벨기에 감자튀김','蛋黄酱搭配','Served with mayo','마요네즈와 함께','€4-7',45],['精酿啤酒','Craft Beer','크래프트 맥주','修道院啤酒闻名','Trappist beer famous','트라피스트 맥주','€4-8',45]],fi:'薯条配蛋黄酱是真正比利时吃法。手工巧克力店遍布全城。',fe:'Fries+mayo real Belgian way. Artisan chocolate everywhere.',fk:'감튀+마요 진짜 벨기에식. 수제 초콜릿 도처에.',tr:'布鲁塞尔机场→市区:火车约20分钟到中央站。地铁/电车覆盖全城。',te:'BRU→City: Train ~20min to Central. Metro/tram citywide.',tk:'공항→시내: 기차 20분. 지하철/트램 전역.',h:[['经济型','€50-90',450],['舒适型','€100-180',950],['高档型','€200+',1600]]},
+{id:'london',ci:'伦敦',ce:'London',ck:'런던',co:'英国',oe:'UK',ok:'영국',fl:'🇬🇧',ct:'europe',v:'Tottenham Hotspur Stadium',va:'Tottenham, London',ve:'Tottenham, London',vk:'토트넘, 런던',dt:'2026.7.6-7',sd:'20260706',f:[['炸鱼薯条','Fish & Chips','피쉬앤칩스','国民经典','National classic','국민 클래식','£8-15',100],['英式早餐','Full English Breakfast','잉글리시 브렉퍼스트','培根蛋肠豆吐司','Bacon, eggs, sausage, beans','베이컨 계란 소시지 콩','£8-14',90],['下午茶','Afternoon Tea','애프터눈 티','三层架精致体验','3-tier elegant experience','3단 우아한 경험','£25-60',350]],fi:'Borough Market/Camden Market美食天堂。Brick Lane咖喱有名。',fe:'Borough/Camden Market food heaven. Brick Lane curry famous.',fk:'버러/캠든 마켓 천국. 브릭레인 카레 유명.',tr:'希思罗→市区:Heathrow Express 15分钟£25。Oyster Card £2.70-5.60。Tottenham Hale站近场馆。',te:'LHR→City: Heathrow Exp 15min £25. Oyster £2.70-5.60. Tottenham Hale near stadium.',tk:'히드로→시내: 히드로익스프레스 15분 £25. 오이스터 £2.70-5.60. 토트넘 헤일.',h:[['经济型','£50-100',580],['舒适型','£120-200',1400],['高档型','£250+',2400]]},
+{id:'munich',ci:'慕尼黑',ce:'Munich',ck:'뮌헨',co:'德国',oe:'Germany',ok:'독일',fl:'🇩🇪',ct:'europe',v:'Allianz Arena',va:'慕尼黑北部',ve:'North Munich',vk:'뮌헨 북부',dt:'2026.7.11-12',sd:'20260711',f:[['白香肠','Weisswurst','바이스부어스트','配甜芥末+椒盐卷饼','Sweet mustard+pretzel','달콤겨자+프레첼','€6-12',55],['猪肘','Schweinshaxe','슈바인학세','巴伐利亚经典','Bavarian classic','바이에른 클래식','€15-25',140],['啤酒1L','Beer (Maß)','맥주 1L','德国啤酒1升大杯','1L German beer','1L 독일 맥주','€8-12',65]],fi:'白香肠传统上中午前吃。啤酒花园文化体验。',fe:'Weisswurst before noon. Beer garden culture.',fk:'바이스부어스트 정오 전에. 비어가르텐 문화.',tr:'机场→市区:S-Bahn S1/S8约40分钟。U6到Fröttmaning直达球场。⚠️啤酒节(9-10月)价格翻倍!',te:'MUC→City: S-Bahn ~40min. U6→Fröttmaning. ⚠️Oktoberfest doubles prices!',tk:'공항→시내: S반 40분. U6→Fröttmaning. ⚠️옥토버페스트 2배!',h:[['经济型','€50-90',450],['舒适型','€100-180',950],['高档型','€200+',1600]]},
+{id:'paris',ci:'巴黎',ce:'Paris',ck:'파리',co:'法国',oe:'France',ok:'프랑스',fl:'🇫🇷',ct:'europe',v:'Stade de France',va:'Saint-Denis, Paris',ve:'Saint-Denis, Paris',vk:'생드니, 파리',dt:'2026.7.17-18',sd:'20260717',f:[['可颂&法棍','Croissant & Baguette','크루아상&바게트','烘焙店必备','Bakery essentials','베이커리 필수','€1.50-3',18],['法式薄饼','Crêpes','크레프','甜咸皆可','Sweet or savory','달콤/짭짤','€4-10',50],['马卡龙','Macaron','마카롱','Ladurée/Pierre Hermé','Ladurée/Pierre Hermé','라뒤레/피에르 에르메','€2-4/个',20]],fi:'拉丁区/蒙马特街边小馆地道不贵。法式洋葱汤、油封鸭经典。',fe:'Latin Quarter/Montmartre bistros authentic. Onion soup, duck confit.',fk:'라틴지구/몽마르트 정통. 양파수프, 오리콩피.',tr:'戴高乐→市区:RER B约35分钟€11.40。RER D到Stade de France直达。Navigo卡。',te:'CDG→City: RER B ~35min €11.40. RER D→Stade de France. Navigo.',tk:'CDG→시내: RER B 35분 €11.40. RER D→경기장. 나비고.',h:[['经济型','€60-100',550],['舒适型','€120-200',1100],['高档型','€250+',2100]]},
+// ──── 大洋洲 ────
+{id:'melbourne',ci:'墨尔本',ce:'Melbourne',ck:'멜버른',co:'澳大利亚',oe:'Australia',ok:'호주',fl:'🇦🇺',ct:'oceania',v:'Marvel Stadium',va:'Docklands, Melbourne',ve:'Docklands, Melbourne',vk:'독랜즈, 멜버른',dt:'2027.2.10, 2.12-13',sd:'20270210',f:[['Flat White','Flat White','플랫화이트','澳式咖啡经典','Aussie coffee classic','호주 커피 클래식','AUD 4-5.50',24],['早午餐','Brunch','브런치','墨尔本Brunch文化','Melbourne brunch culture','멜버른 브런치','AUD 18-28',100],['Chicken Parma','Chicken Parma','치킨파마','酒吧经典','Pub classic','펍 클래식','AUD 20-30',110]],fi:'墨尔本以咖啡文化和多元美食闻名,CBD巷道藏着无数宝藏咖啡馆。',fe:'Melbourne famous for coffee & diverse food. Hidden laneway cafés in CBD.',fk:'멜버른 커피문화 유명. CBD 숨은 카페.',tr:'机场→市区:SkyBus约20分钟AUD 19.75。CBD Free Tram Zone免费!Myki卡。',te:'MEL→City: SkyBus 20min AUD 19.75. Free Tram Zone! Myki card.',tk:'공항→시내: 스카이버스 20분 AUD 19.75. 무료 트램존! 마이키.',h:[['经济型','AUD 80-130',480],['舒适型','AUD 150-250',950],['高档型','AUD 300+',1500]]},
+{id:'sydney',ci:'悉尼',ce:'Sydney',ck:'시드니',co:'澳大利亚',oe:'Australia',ok:'호주',fl:'🇦🇺',ct:'oceania',v:'Accor Stadium',va:'Sydney Olympic Park',ve:'Sydney Olympic Park',vk:'시드니 올림픽 파크',dt:'2027.2.20-21',sd:'20270220',f:[['悉尼岩蚝','Sydney Rock Oyster','시드니 암굴','新鲜生蚝','Fresh oysters','신선한 굴','AUD 18-30/打',110],['Meat Pie','Meat Pie','미트파이','澳洲肉派','Aussie meat pie','호주 미트파이','AUD 6-10',40],['Flat White','Flat White','플랫화이트','国民咖啡','National coffee','국민 커피','AUD 4-5.50',24]],fi:'悉尼海鲜市场(Fish Market)必去。周日Opal卡封顶AUD 2.80。',fe:'Sydney Fish Market a must. Sunday Opal cap AUD 2.80.',fk:'시드니 피시마켓 필수. 일요일 오팔 AUD 2.80.',tr:'机场→市区:Airport Link 13分钟AUD 19-21。Olympic Park站直达。Opal Card。',te:'SYD→City: Airport Link 13min AUD 19-21. Olympic Park direct. Opal.',tk:'공항→시내: 13분 AUD 19-21. 올림픽파크 직행. 오팔.',h:[['经济型','AUD 90-150',530],['舒适型','AUD 180-300',1100],['高档型','AUD 350+',1800]]}
+];
+
+// ==================== 渲染 ====================
+function cn(c){return currentLang==='en'?c.ce:currentLang==='ko'?c.ck:c.ci}
+function on(c){return currentLang==='en'?c.oe:currentLang==='ko'?c.ok:c.co}
+function an(c){return currentLang==='en'?c.ve:currentLang==='ko'?c.vk:c.va}
+function fn(f){return currentLang==='en'?f[1]:currentLang==='ko'?f[2]:f[0]}
+function fd(f){return currentLang==='en'?f[4]:currentLang==='ko'?f[5]:f[3]}
+function ft(c){return currentLang==='en'?c.fe:currentLang==='ko'?c.fk:c.fi}
+function tt(c){return currentLang==='en'?c.te:currentLang==='ko'?c.tk:c.tr}
+
+const panels=[
+  {key:'all',bg:'images/cover-all.jpg',i18nKey:'filter-all'},
+  {key:'asia',bg:'images/cover-asia.jpg',i18nKey:'filter-asia'},
+  {key:'americas',bg:'images/cover-americas.jpg',i18nKey:'filter-americas'},
+  {key:'europe',bg:'images/cover-europe.jpg',i18nKey:'filter-europe'},
+  {key:'oceania',bg:'images/cover-oceania.jpg',i18nKey:'filter-oceania'}
+];
+
+function buildTimeline(cities){
+  const sorted=[...cities].sort((a,b)=>a.sd.localeCompare(b.sd));
+  return sorted.map(c=>`<div class="tl-item" data-id="${c.id}"><div class="tl-date">📅 ${c.dt}</div><div class="tl-main"><span class="tl-flag">${c.fl}</span><div><span class="tl-name">${cn(c)}</span><span class="tl-venue"> · ${c.v}</span></div></div></div>`).join('');
+}
+
+function renderAccordion(){
+  const acc=document.getElementById('accordion');
+  acc.innerHTML=panels.map(p=>{
+    const cities=p.key==='all'?D:D.filter(c=>c.ct===p.key);
+    const count=cities.length;
+    const sorted=[...cities].sort((a,b)=>a.sd.localeCompare(b.sd));
+    const dateRange=count>0?sorted[0].dt+' ~ '+sorted[count-1].dt:'';
+    const bgStyle=p.bg+`?v=2`;
+    return `<div class="acc-panel${p.key==='all'?' open':''}" data-panel="${p.key}">
+      <div class="acc-header" style="background-image:url('${bgStyle}'),linear-gradient(135deg,var(--purple) 0%,var(--purple-dark) 50%,var(--pink) 100%)">
+        <div class="header-info"><div class="header-text"><h3>${t(p.i18nKey)}</h3><span>${count} ${currentLang==='en'?'cities':currentLang==='ko'?'도시':'座城市'}</span></div><span class="acc-arrow">▼</span></div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner"><div class="timeline-line"></div>${buildTimeline(cities)}</div></div>
+    </div>`;
+  });
+  // 悬停切换：移到哪个面板就展开哪个，其他自动收回
+  acc.querySelectorAll('.acc-panel').forEach(panel=>{
+    panel.addEventListener('mouseenter',()=>{
+      acc.querySelectorAll('.acc-panel').forEach(p=>p.classList.remove('open'));
+      panel.classList.add('open');
+    });
+    panel.addEventListener('mouseleave',()=>{
+      panel._leaveTimer=setTimeout(()=>{
+        if(!panel.matches(':hover'))panel.classList.remove('open');
+      },200);
+    });
+  });
+  // 时间线条目点击弹窗
+  acc.querySelectorAll('.tl-item').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();openModal(el.dataset.id)}));
+}
+
+let cid=null;
+function openModal(id){
+  cid=id;const c=D.find(x=>x.id===id);if(!c)return;
+  document.getElementById('modalCity').textContent=c.fl+' '+cn(c)+' — '+on(c);
+  document.getElementById('modalVenue').textContent='🏟️ '+c.v+' · '+an(c)+' · '+c.dt;
+  document.getElementById('tab-venue').innerHTML=`<h3>${t('venue-title')}</h3><p><strong>${t('venue-name')}：</strong>${c.v}</p><p><strong>${t('venue-addr')}：</strong>${an(c)}</p><p><strong>${t('venue-date')}：</strong>${c.dt}</p>`;
+  document.getElementById('tab-food').innerHTML=`<h3>${t('food-title')}</h3><table class="price-table"><thead><tr><th>${t('food-header-food')}</th><th>${t('food-header-desc')}</th><th>${t('food-header-price')}</th></tr></thead><tbody>${c.f.map(f=>`<tr><td><strong>${fn(f)}</strong></td><td>${fd(f)}</td><td>${f[6]} (${toTarget(f[7],currentLang)})</td></tr>`).join('')}</tbody></table><p style="margin-top:14px">${t('food-tip-prefix')}${ft(c)}</p>`;
+  document.getElementById('tab-transport').innerHTML=`<h3>${t('transport-title')}</h3><p style="line-height:1.85">${tt(c)}</p>`;
+  document.getElementById('tab-hotel').innerHTML=`<h3>${t('hotel-title')}</h3><table class="price-table"><thead><tr><th>${t('hotel-header-tier')}</th><th>${t('hotel-header-local')}</th><th>${t('hotel-header-target')}</th></tr></thead><tbody>${c.h.map(h=>`<tr><td>${ht(h[0])}</td><td>${h[1]}</td><td>${toTarget(h[2],currentLang)}</td></tr>`).join('')}</tbody></table><p style="margin-top:10px;font-size:0.83rem;color:var(--text-lighter)">${t('hotel-note')}</p>`;
+  document.getElementById('memoText').value=localStorage.getItem('bts-memo-'+c.id)||'';
+  document.getElementById('memoText').placeholder=t('memo-placeholder');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.tab-btn[data-tab="venue"]').classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(tc=>tc.classList.remove('active'));
+  document.getElementById('tab-venue').classList.add('active');
+  document.getElementById('modalOverlay').classList.add('open');document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';cid=null}
+function switchLang(lang){
+  currentLang=lang;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.lang-btn[data-lang="'+lang+'"]').classList.add('active');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{el.placeholder=t(el.dataset.i18nPlaceholder)});
+  renderAccordion();if(cid){const x=cid;closeModal();openModal(x)}
+}
+document.getElementById('langBar').addEventListener('click',e=>{const b=e.target.closest('.lang-btn');if(b)switchLang(b.dataset.lang)});
+
+document.getElementById('modalClose').addEventListener('click',closeModal);
+document.getElementById('modalOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.querySelectorAll('.tab-btn').forEach(btn=>{btn.addEventListener('click',()=>{const tab=btn.dataset.tab;document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.tab-content').forEach(tc=>tc.classList.remove('active'));document.getElementById('tab-'+tab).classList.add('active')})});
+document.getElementById('memoSaveBtn').addEventListener('click',()=>{if(!cid)return;localStorage.setItem('bts-memo-'+cid,document.getElementById('memoText').value);const btn=document.getElementById('memoSaveBtn'),orig=btn.innerHTML;btn.innerHTML='✅ '+(currentLang==='en'?'Saved!':currentLang==='ko'?'저장됨!':'已保存！');setTimeout(()=>{btn.innerHTML=orig},1500)});
+(function(){const c=document.getElementById('particles'),ctx=c.getContext('2d'),p=[];function r(){c.width=innerWidth;c.height=innerHeight}window.addEventListener('resize',r);r();for(let i=0;i<100;i++){const s=Math.random()>0.35;p.push({x:Math.random()*c.width,y:Math.random()*c.height,rr:s?Math.random()*2+0.5:Math.random()*3+1,sx:(Math.random()-0.5)*0.25,sy:s?(Math.random()-0.5)*0.2:Math.random()*0.4+0.15,op:Math.random()*0.5+0.2,sw:Math.random()*Math.PI*2,star:s,h:s?280:Math.random()>0.5?340:280})}function A(){ctx.clearRect(0,0,c.width,c.height);p.forEach(p=>{p.x+=p.sx+Math.sin(p.sw)*0.15;p.y+=p.sy;p.sw+=0.005;if(p.x<-20)p.x=c.width+20;if(p.x>c.width+20)p.x=-20;if(p.y<-20)p.y=c.height+20;if(p.y>c.height+20)p.y=-20;ctx.beginPath();if(p.star){const cx=p.x,cy=p.y,rr=p.rr;ctx.moveTo(cx,cy-rr);ctx.lineTo(cx+rr*0.3,cy-rr*0.3);ctx.lineTo(cx+rr,cy);ctx.lineTo(cx+rr*0.3,cy+rr*0.3);ctx.lineTo(cx,cy+rr);ctx.lineTo(cx-rr*0.3,cy+rr*0.3);ctx.lineTo(cx-rr,cy);ctx.lineTo(cx-rr*0.3,cy-rr*0.3);ctx.closePath()}else ctx.arc(p.x,p.y,p.rr,0,Math.PI*2);ctx.fillStyle='hsla('+p.h+',45%,78%,'+p.op+')';ctx.fill();if(p.rr>1.2){ctx.beginPath();ctx.arc(p.x,p.y,p.rr*2.5,0,Math.PI*2);ctx.fillStyle='hsla('+p.h+',40%,80%,'+(p.op*0.25)+')';ctx.fill()}});requestAnimationFrame(A)}A()})();
+renderAccordion();
+
+// ==================== 音乐播放器 ====================
+(function(){
+  const audio=new Audio('images/please-bts.m4a');
+  audio.loop=true;audio.volume=0.45;
+  const player=document.createElement('div');
+  player.className='music-player';
+  player.innerHTML=`<div class="music-info"><span class="song-title">🎵 Please</span><span class="song-artist">BTS</span></div><button class="music-btn" id="musicBtn">▶</button>`;
+  document.body.appendChild(player);
+  const btn=document.getElementById('musicBtn');
+  let started=false;
+  function play(){audio.play().then(()=>{btn.textContent='⏸';btn.classList.add('playing');started=true}).catch(()=>{})}
+  function pause(){audio.pause();btn.textContent='▶';btn.classList.remove('playing');started=false}
+  btn.addEventListener('click',()=>{started?pause():play()});
+  // 首次用户点击页面任意位置自动播放
+  document.addEventListener('click',function autoPlay(){if(!started)play()},{once:true});
+})();
+</script>
+</body>
+</html>
